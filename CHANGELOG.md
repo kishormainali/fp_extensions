@@ -1,5 +1,19 @@
 # FP Extensions Changelog
 
+## 2.0.0 - 2026-02-24
+
+> Breaking changes:
+
+- Updated DateTime extensions to support Locale and timezone offsets in the format of +hh:mm or -hh:mm, with optional 'UTC' prefix.
+
+> Non-breaking changes:
+
+- Added containsIgnoreCase extension to String for case-insensitive substring checks.
+- Added startsWithIgnoreCase extension to String for case-insensitive prefix checks.
+- Added endsWithIgnoreCase extension to String for case-insensitive suffix checks.
+- Added padXY extension to Widget for symmetric padding.
+- Removed responsive parameter from widget extensions
+
 ## 1.2.2
 
 - update dependencies

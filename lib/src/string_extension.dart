@@ -112,6 +112,24 @@ extension StringX on String {
     return toLowerCase().compareTo(other.toLowerCase());
   }
 
+  /// startsWithIgnoreCase
+  /// checks whether string starts with  another string ignoring case
+  bool startsWithIgnoreCase(String pattern, [int index = 0]) {
+    return toLowerCase().startsWith(pattern.toLowerCase(), index);
+  }
+
+  /// endsWithIgnoreCase
+  /// checks whether string ends with another string ignoring case
+  bool endsWithIgnoreCase(String pattern) {
+    return toLowerCase().endsWith(pattern.toLowerCase());
+  }
+
+  /// containsIgnoreCase
+  /// checks whether string contains another string ignoring case
+  bool containsIgnoreCase(String pattern) {
+    return toLowerCase().contains(pattern.toLowerCase());
+  }
+
   /// check given string is valid phone number or not
   bool get isValidPhoneNumber {
     if (length > 16 || length < 9) return false;

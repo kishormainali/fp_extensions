@@ -32,13 +32,14 @@ extension TextStyleExtension on TextStyle {
     Color? decorationColor,
     TextDecorationStyle? decorationStyle,
     double? decorationThickness,
-  }) =>
-      copyWith(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        decorationThickness: decorationThickness,
-      );
+  }) {
+    return copyWith(
+      decoration: decoration,
+      decorationColor: decorationColor,
+      decorationStyle: decorationStyle,
+      decorationThickness: decorationThickness,
+    );
+  }
 
   /// set decoration to underline
   TextStyle get underline => copyWith(decoration: TextDecoration.underline);
