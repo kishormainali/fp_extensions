@@ -1,53 +1,197 @@
 import 'package:flutter/material.dart';
+import 'package:fp_extensions/fp_extensions.dart';
 import 'package:intl/intl.dart';
 
 extension DateTimeUtils on DateTime {
   /// year month day
-  String get ymd => DateFormat.yMd().format(this);
+  String ymd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMd(locale?.languageCode).format(date);
+  }
+
+  /// day of month
+  String d([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.d(locale?.languageCode).format(date);
+  }
+
+  /// day of week
+  String weekday([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.EEEE(locale?.languageCode).format(date);
+  }
+
+  /// day of week short
+  String weekDayShort([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.E(locale?.languageCode).format(date);
+  }
+
+  /// month name
+  String m([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.LLLL(locale?.languageCode).format(date);
+  }
+
+  /// month name short
+  String monthShort([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.LLL(locale?.languageCode).format(date);
+  }
+
+  /// month in number
+  String monthInNumber([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.M(locale?.languageCode).format(date);
+  }
 
   /// hour minute and seconds
-  String get jms => DateFormat.jms().format(this);
+  String jms([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.jms(locale?.languageCode).format(date);
+  }
 
   /// year month day format
-  String yyMMdd({Locale? locale}) =>
-      DateFormat('yy/MM/dd', locale?.languageCode).format(this);
+  String yyMMdd({Locale? locale, String? timeZoneOffset}) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat('yy/MM/dd', locale?.languageCode).format(date);
+  }
 
   /// EEE, M/d/y format
-  String yMEd([Locale? locale]) =>
-      DateFormat.yMEd(locale?.languageCode).format(this);
+  String yMEd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMEd(locale?.languageCode).format(date);
+  }
 
   /// hour minute format
-  String jm([Locale? locale]) =>
-      DateFormat.jm(locale?.languageCode).format(this);
+  String jm([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.jm(locale?.languageCode).format(date);
+  }
 
   /// format with custom pattern
-  String format(String pattern, [Locale? locale]) =>
-      DateFormat(pattern, locale?.languageCode).format(this);
+  String format(String pattern, [Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat(pattern, locale?.languageCode).format(date);
+  }
+
+  /// year format
+  String y([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.y(locale?.languageCode).format(date);
+  }
+
+  /// year month format
+  String yM([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yM(locale?.languageCode).format(date);
+  }
+
+  /// year month day format
+  String yMd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMd(locale?.languageCode).format(date);
+  }
+
+  /// year month format
+  String yMMM([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMMM(locale?.languageCode).format(date);
+  }
+
+  /// year month day format
+  String yMMMd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMMMd(locale?.languageCode).format(date);
+  }
+
+  /// year month day format with weekday
+  String yMMMEd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMMMEd(locale?.languageCode).format(date);
+  }
+
+  /// year month format with full month name
+  String yMMMM([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMMMM(locale?.languageCode).format(date);
+  }
+
+  /// year month day format with full month name
+  String yMMMMd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMMMMd(locale?.languageCode).format(date);
+  }
+
+  /// year month day format with full month name and weekday
+  String yMMMMEEEEd([Locale? locale, String? timeZoneOffset]) {
+    DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
+    return DateFormat.yMMMMEEEEd(locale?.languageCode).format(date);
+  }
 
   /// add days to current date
-
-  DateTime addDays(int days) => add(Duration(days: days));
+  DateTime addDays(int days, [bool utc = false]) {
+    if (utc) {
+      return toUtc().add(Duration(days: days));
+    }
+    return add(Duration(days: days));
+  }
 
   /// add hours to current date
-  DateTime addHours(int hours) => add(Duration(hours: hours));
+  DateTime addHours(int hours, [bool utc = false]) {
+    if (utc) {
+      return toUtc().add(Duration(hours: hours));
+    }
+    return add(Duration(hours: hours));
+  }
 
   /// add minutes to current date
-  DateTime addMinutes(int minutes) => add(Duration(minutes: minutes));
+  DateTime addMinutes(int minutes, [bool utc = false]) {
+    if (utc) {
+      return toUtc().add(Duration(minutes: minutes));
+    }
+    return add(Duration(minutes: minutes));
+  }
 
   /// add seconds to current date
-  DateTime addSeconds(int seconds) => add(Duration(seconds: seconds));
+  DateTime addSeconds(int seconds, [bool utc = false]) {
+    if (utc) {
+      return toUtc().add(Duration(seconds: seconds));
+    }
+    return add(Duration(seconds: seconds));
+  }
 
   /// subtract days from current date
-  DateTime subtractDays(int days) => subtract(Duration(days: days));
+  DateTime subtractDays(int days, [bool utc = false]) {
+    if (utc) {
+      return toUtc().subtract(Duration(days: days));
+    }
+    return subtract(Duration(days: days));
+  }
 
   /// subtract hours from current date
-  DateTime subtractHours(int hours) => subtract(Duration(hours: hours));
+  DateTime subtractHours(int hours, [bool utc = false]) {
+    if (utc) {
+      return toUtc().subtract(Duration(hours: hours));
+    }
+    return subtract(Duration(hours: hours));
+  }
 
   /// subtract minutes from current date
-  DateTime subtractMinutes(int minutes) => subtract(Duration(minutes: minutes));
+  DateTime subtractMinutes(int minutes, [bool utc = false]) {
+    if (utc) {
+      return toUtc().subtract(Duration(minutes: minutes));
+    }
+    return subtract(Duration(minutes: minutes));
+  }
 
   /// subtract seconds from current date
-  DateTime subtractSeconds(int seconds) => subtract(Duration(seconds: seconds));
+  DateTime subtractSeconds(int seconds, [bool utc = false]) {
+    if (utc) {
+      return toUtc().subtract(Duration(seconds: seconds));
+    }
+    return subtract(Duration(seconds: seconds));
+  }
 
   /// parse string to DateTime
   static DateTime formatParse(
@@ -62,11 +206,9 @@ extension DateTimeUtils on DateTime {
   }
 
   /// return true if date is today
-  static bool isToday(DateTime date) {
-    final now = DateTime.now();
-    return date.year == now.year &&
-        date.month == now.month &&
-        date.day == now.day;
+  static bool isToday(DateTime date, [String? timeZoneOffset]) {
+    final now = _withTimeZoneOffset(timeZoneOffset, DateTime.now());
+    return DateUtils.isSameDay(date, now);
   }
 
   /// return time stamp string
@@ -75,8 +217,8 @@ extension DateTimeUtils on DateTime {
   }
 
   /// return time ago string
-  String timeAgo([Locale? locale]) {
-    final now = DateTime.now();
+  String timeAgo([Locale? locale, String? timeZoneOffset]) {
+    final now = _withTimeZoneOffset(timeZoneOffset, DateTime.now());
 
     var elapsed = (now.millisecondsSinceEpoch - millisecondsSinceEpoch).abs();
 
@@ -156,6 +298,33 @@ extension DateTimeUtils on DateTime {
       );
     }
   }
+}
+
+DateTime _withTimeZoneOffset(String? timeZoneOffset, DateTime dateTime) {
+  /// Convert time zone offset string to DateTime
+  if (timeZoneOffset == null || timeZoneOffset.isEmpty) {
+    return dateTime;
+  }
+
+  /// Remove 'UTC' prefix if present
+  if (timeZoneOffset.startsWithIgnoreCase('UTC')) {
+    timeZoneOffset = timeZoneOffset.substring(3);
+  }
+
+  /// Match time zone offset in the format of +hh:mm or -hh:mm
+  final regex = RegExp(r'^([+-])(\d{2}):?(\d{2})$');
+  final match = regex.firstMatch(timeZoneOffset);
+  if (match != null) {
+    final sign = match.group(1);
+    final hours = int.parse(match.group(2)!);
+    final minutes = int.parse(match.group(3)!);
+    final offset = sign == '+' ? 1 : -1;
+    final totalMinutes = offset * (hours * 60 + minutes);
+    return dateTime.toUtc().add(Duration(minutes: totalMinutes));
+  }
+
+  /// If the time zone offset format is invalid, return the original dateTime
+  return dateTime;
 }
 
 enum FiscalYearFormat {

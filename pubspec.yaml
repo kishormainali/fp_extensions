@@ -1,6 +1,6 @@
 name: fp_extensions
 description: "Collection of extensions for Dart and Flutter includes String, List, Map, DateTime, and more."
-version: 1.2.2
+version: 2.0.0
 repository: https://github.com/kishormainali/fp_extensions
 keywords:
   - dart
@@ -23,9 +23,9 @@ dependencies:
   intl: ">=0.19.0 <1.0.0"
   path: ">=1.9.0 <2.0.0"
 
-  mime: ^2.0.0
+  mime: ">=2.0.0 <3.0.0"
 
   gap: ^3.0.1
 
 dev_dependencies:
-  lints: ^6.0.0
+  lints: ">=6.0.0 <7.0.0"

@@ -178,7 +178,6 @@ extension WidgetX on Widget {
   Padding pad(
     double padding, {
     Key? key,
-    bool responsive = false,
   }) =>
       Padding(
         key: key,
@@ -193,7 +192,6 @@ extension WidgetX on Widget {
     double right = 0,
     double bottom = 0,
     Key? key,
-    bool responsive = false,
   }) =>
       Padding(
         key: key,
@@ -210,7 +208,6 @@ extension WidgetX on Widget {
   Padding padTop(
     double padding, {
     Key? key,
-    bool responsive = false,
   }) =>
       Padding(
         key: key,
@@ -222,7 +219,6 @@ extension WidgetX on Widget {
   Padding padRight(
     double padding, {
     Key? key,
-    bool responsive = false,
   }) =>
       Padding(
         key: key,
@@ -234,7 +230,6 @@ extension WidgetX on Widget {
   Padding padBottom(
     double padding, {
     Key? key,
-    bool responsive = false,
   }) =>
       Padding(
         key: key,
@@ -246,7 +241,6 @@ extension WidgetX on Widget {
   Padding padLeft(
     double padding, {
     Key? key,
-    bool responsive = false,
   }) =>
       Padding(
         key: key,
@@ -259,24 +253,37 @@ extension WidgetX on Widget {
     double padding, {
     Key? key,
     bool responsive = false,
-  }) =>
-      Padding(
-        key: key,
-        padding: EdgeInsets.symmetric(horizontal: padding),
-        child: this,
-      );
+  }) {
+    return Padding(
+      key: key,
+      padding: EdgeInsets.symmetric(horizontal: padding),
+      child: this,
+    );
+  }
 
   /// wraps vertical padding widget around
   Padding padY(
     double padding, {
     Key? key,
-    bool responsive = false,
-  }) =>
-      Padding(
-        key: key,
-        padding: EdgeInsets.symmetric(vertical: padding),
-        child: this,
-      );
+  }) {
+    return Padding(
+      key: key,
+      padding: EdgeInsets.symmetric(vertical: padding),
+      child: this,
+    );
+  }
+
+  Padding padXY({
+    double x = 0,
+    double y = 0,
+    Key? key,
+  }) {
+    return Padding(
+      key: key,
+      padding: EdgeInsets.symmetric(horizontal: x, vertical: y),
+      child: this,
+    );
+  }
 }
 
 extension WidgetListX on List<Widget> {
