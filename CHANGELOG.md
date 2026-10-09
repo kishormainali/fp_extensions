@@ -1,5 +1,21 @@
 # FP Extensions Changelog
 
+## 2.1.0 - 2026-10-09
+
+> Behavior changes:
+
+- `DateTime.timeAgo` now distinguishes future dates (`in 5 minutes`) from past dates (`5 minutes ago`); previously future dates also read "ago".
+- `DateTime.timeAgo` uses correct singular/plural (`1 second`, not `1 seconds`) and drops "about" (`a minute ago`, `an hour ago`, `a month ago`).
+- `DateTime.timeAgo` ignores `timeZoneOffset` (kept for compatibility); the old offset shifted "now" and skewed the result.
+
+> Non-breaking changes:
+
+- Added `ordinalSuffix` and `ordinalDay` to DateTime for English ordinal days (`1st`, `2nd`, `3rd`, `11th`).
+- Added `formatOrdinal` to DateTime; the unquoted `do` token in a pattern renders the ordinal day (`MMMM do, y` -> `December 2nd, 2025`).
+- Added localization to `DateTime.timeAgo` via `TimeAgoMessages` (en, es, fr, de built in). Add languages with `TimeAgoMessages.register` or pass `messages:` per call.
+- Added optional `pastSuffix`, `futurePrefix` and `messages` parameters to `DateTime.timeAgo`.
+- Added `flutter_test` dev dependency and DateTime tests.
+
 ## 2.0.0 - 2026-02-24
 
 > Breaking changes:
