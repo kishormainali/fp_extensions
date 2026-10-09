@@ -75,6 +75,43 @@ extension DateTimeUtils on DateTime {
     return DateFormat(pattern, locale?.languageCode).format(date);
   }
 
+  /// English ordinal suffix for the day of month: st, nd, rd or th
+  String ordinalSuffix([String? timeZoneOffset]) {
+    final d = _withTimeZoneOffset(timeZoneOffset, this).day;
+    if (d >= 11 && d <= 13) return 'th';
+    return switch (d % 10) {
+      1 => 'st',
+      2 => 'nd',
+      3 => 'rd',
+      _ => 'th',
+    };
+  }
+
+  /// day of month with English ordinal suffix, e.g. 1st, 2nd, 3rd, 4th
+  String ordinalDay([String? timeZoneOffset]) {
+    final date = _withTimeZoneOffset(timeZoneOffset, this);
+    return '${date.day}${date.ordinalSuffix()}';
+  }
+
+  /// format with custom pattern where the unquoted token `do` renders the
+  /// day of month with an English ordinal suffix.
+  ///
+  /// e.g. `MMMM do, y` -> `December 1st, 2025`
+  String formatOrdinal(
+    String pattern, [
+    Locale? locale,
+    String? timeZoneOffset,
+  ]) {
+    final date = _withTimeZoneOffset(timeZoneOffset, this);
+    final suffix = date.ordinalSuffix();
+    // match quoted literals first so 'do' inside quotes is left untouched
+    final resolved = pattern.replaceAllMapped(
+      RegExp(r"'[^']*'|do"),
+      (m) => m[0] == 'do' ? "d'$suffix'" : m[0]!,
+    );
+    return DateFormat(resolved, locale?.languageCode).format(date);
+  }
+
   /// year format
   String y([Locale? locale, String? timeZoneOffset]) {
     DateTime date = _withTimeZoneOffset(timeZoneOffset, this);
@@ -216,11 +253,29 @@ extension DateTimeUtils on DateTime {
     return DateFormat('hh:mm:ss.SSS').format(this);
   }
 
-  /// return time ago string
-  String timeAgo([Locale? locale, String? timeZoneOffset]) {
-    final now = _withTimeZoneOffset(timeZoneOffset, DateTime.now());
-
-    var elapsed = (now.millisecondsSinceEpoch - millisecondsSinceEpoch).abs();
+  /// return relative time string, localized by [locale].
+  ///
+  /// Past dates read `5 minutes ago`, future dates `in 5 minutes`. Dates a
+  /// year or more away fall back to a localized `yMd` date.
+  ///
+  /// Languages are provided by [TimeAgoMessages] (en, es, fr, de built in);
+  /// add more with [TimeAgoMessages.register] or pass [messages] directly.
+  /// [pastSuffix] / [futurePrefix] override the locale's wording, and an empty
+  /// string drops it.
+  ///
+  /// [timeZoneOffset] is kept for API compatibility; elapsed time is the same
+  /// in every time zone so it does not affect the result.
+  String timeAgo([
+    Locale? locale,
+    String? timeZoneOffset,
+    String? pastSuffix,
+    String? futurePrefix,
+    TimeAgoMessages? messages,
+  ]) {
+    final m = messages ?? TimeAgoMessages.of(locale?.languageCode);
+    final diff = millisecondsSinceEpoch - DateTime.now().millisecondsSinceEpoch;
+    final isFuture = diff > 0;
+    final elapsed = diff.abs();
 
     final num seconds = elapsed / 1000;
     final num minutes = seconds / 60;
@@ -228,29 +283,35 @@ extension DateTimeUtils on DateTime {
     final num days = hours / 24;
     final num months = days / 30;
 
-    String result;
+    final String text;
     if (seconds < 45) {
-      result = '${seconds.round()} seconds ago';
+      text = m.seconds(seconds.round());
     } else if (seconds < 90) {
-      result = 'about a minute ago';
+      text = m.aMinute;
     } else if (minutes < 45) {
-      result = '${minutes.round()} minutes ago';
+      text = m.minutes(minutes.round());
     } else if (minutes < 90) {
-      result = 'about an hour ago';
+      text = m.anHour;
     } else if (hours < 24) {
-      result = '${hours.round()} hours ago';
+      text = m.hours(hours.round());
     } else if (hours < 48) {
-      result = 'a day ago';
+      text = m.aDay;
     } else if (days < 30) {
-      result = '${days.round()} days ago';
+      text = m.days(days.round());
     } else if (days < 60) {
-      result = 'about a month ago';
+      text = m.aMonth;
     } else if (days < 365) {
-      result = '${months.round()} months ago';
+      text = m.months(months.round());
     } else {
-      result = DateFormat.yMd(locale?.languageCode).format(this);
+      return DateFormat.yMd(locale?.languageCode).format(this);
     }
-    return result;
+
+    if (isFuture) {
+      if (futurePrefix == null) return m.future(text);
+      return futurePrefix.isEmpty ? text : '$futurePrefix $text';
+    }
+    if (pastSuffix == null) return m.past(text);
+    return pastSuffix.isEmpty ? text : '$text $pastSuffix';
   }
 
   /// return fiscal year from date
